@@ -6,6 +6,7 @@ import ClassDetailPage from './pages/public/ClassDetailPage';
 import NotesPage from './pages/public/NotesPage';
 import AnnouncementsPage from './pages/public/AnnouncementsPage';
 import DownloadsPage from './pages/public/DownloadsPage';
+import LessonDetailPage from './pages/public/LessonDetailPage';
 
 import AdminLayout from './layouts/admin/AdminLayout';
 import ProtectedRoute from './components/admin/ProtectedRoute';
@@ -23,6 +24,7 @@ function App() {
           <Route path="notlar/:lessonSlug" element={<NotesPage />} />
           <Route path="duyurular/:lessonSlug" element={<AnnouncementsPage />} />
           <Route path="indirmeler" element={<DownloadsPage />} />
+          <Route path="konu-detay/:lessonId" element={<LessonDetailPage />} />
         </Route>
 
         {/* ADMIN GİRİŞ */}

@@ -5,9 +5,9 @@ import axiosClient from '../../api/axiosClient';
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   // API bağlanana kadar menüyü görebilmen için örnek ders listesi
   const [lessons, setLessons] = useState([
-    { id: 1, title: '5. Sınıf - Bilişim Teknolojileri', slug: '5-sinif-bilisim' },
-    { id: 2, title: '6. Sınıf - Bilişim Teknolojileri', slug: '6-sinif-bilisim' },
-    { id: 3, title: 'Web Tasarım ve Programlama', slug: 'web-tasarim' },
+    { id: 1, name: '5. Sınıf - Bilişim Teknolojileri', slug: '5-sinif-bilisim' },
+    { id: 2, name: '6. Sınıf - Bilişim Teknolojileri', slug: '6-sinif-bilisim' },
+    { id: 3, name: 'Web Tasarım ve Programlama', slug: 'web-tasarim' },
   ]);
 
   // Açılır menülerin durumunu tutan state
@@ -21,9 +21,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     // API hazır olduğunda dersleri dinamik çeker
     const fetchLessons = async () => {
       try {
-        const response = await axiosClient.get('/lessons');
-        if (response.data && Array.isArray(response.data)) {
-          setLessons(response.data);
+        const response = await axiosClient.get('/grade');
+        if (response.data.data && Array.isArray(response.data.data)) {
+          setLessons(response.data.data);
         }
       } catch (error) {
         // API henüz aktif değilse mevcut örnek verilerle devam et
@@ -83,13 +83,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {lessons.map((lesson) => (
                 <li key={`sinif-${lesson.id}`}>
                   <NavLink
-                    to={`/siniflar/${lesson.slug}`}
+                    to={`/siniflar/${lesson.id}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-info text-dark fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.title}
+                    {lesson.name}
                   </NavLink>
                 </li>
               ))}
@@ -114,13 +114,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {lessons.map((lesson) => (
                 <li key={`not-${lesson.id}`}>
                   <NavLink
-                    to={`/notlar/${lesson.slug}`}
+                    to={`/notlar/${lesson.id}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-warning text-dark fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.title}
+                    {lesson.name}
                   </NavLink>
                 </li>
               ))}
@@ -145,13 +145,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               {lessons.map((lesson) => (
                 <li key={`duyuru-${lesson.id}`}>
                   <NavLink
-                    to={`/duyurular/${lesson.slug}`}
+                    to={`/duyurular/${lesson.id}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-danger text-white fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.title}
+                    {lesson.name}
                   </NavLink>
                 </li>
               ))}

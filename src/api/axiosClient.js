@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: 'https://tolgakartal-byethost-react-api.wasmer.app/api', // API endpoint kök dizini
+  //baseURL:'http://127.0.0.1:8000/api/v1',
+  baseURL: 'https://tolgakartal-byethost-react-api.wasmer.app/api/v1', // API endpoint kök dizini
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
