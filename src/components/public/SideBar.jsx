@@ -4,7 +4,7 @@ import axiosClient from '../../api/axiosClient';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   // API bağlanana kadar menüyü görebilmen için örnek ders listesi
-  const [lessons, setLessons] = useState([
+  const [grades, setGrades] = useState([
     { id: 1, name: '5. Sınıf - Bilişim Teknolojileri', slug: '5-sinif-bilisim' },
     { id: 2, name: '6. Sınıf - Bilişim Teknolojileri', slug: '6-sinif-bilisim' },
     { id: 3, name: 'Web Tasarım ve Programlama', slug: 'web-tasarim' },
@@ -19,18 +19,18 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
   useEffect(() => {
     // API hazır olduğunda dersleri dinamik çeker
-    const fetchLessons = async () => {
+    const fetchgrades = async () => {
       try {
         const response = await axiosClient.get('/grade');
         if (response.data.data && Array.isArray(response.data.data)) {
-          setLessons(response.data.data);
+          setGrades(response.data.data);
         }
       } catch (error) {
         // API henüz aktif değilse mevcut örnek verilerle devam et
         console.warn('API bağlantısı bekleniyor, varsayılan menü yüklendi.');
       }
     };
-    fetchLessons();
+    fetchgrades();
   }, []);
 
   const toggleSubMenu = (menuKey) => {
@@ -80,16 +80,16 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </button>
           {openMenus.siniflar && (
             <ul className="nav flex-column ms-3 ps-2 border-start border-secondary gap-1 mt-1">
-              {lessons.map((lesson) => (
-                <li key={`sinif-${lesson.id}`}>
+              {grades.map((grade) => (
+                <li key={`sinif-${grade.id}`}>
                   <NavLink
-                    to={`/siniflar/${lesson.id}`}
+                    to={`/siniflar/${grade.id}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-info text-dark fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.name}
+                    {grade.name}
                   </NavLink>
                 </li>
               ))}
@@ -111,16 +111,16 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </button>
           {openMenus.notlar && (
             <ul className="nav flex-column ms-3 ps-2 border-start border-secondary gap-1 mt-1">
-              {lessons.map((lesson) => (
-                <li key={`not-${lesson.id}`}>
+              {grades.map((grade) => (
+                <li key={`not-${grade.id}`}>
                   <NavLink
-                    to={`/notlar/${lesson.id}`}
+                    to={`/notlar/${grade.id}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-warning text-dark fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.name}
+                    {grade.name}
                   </NavLink>
                 </li>
               ))}
@@ -142,16 +142,16 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </button>
           {openMenus.duyurular && (
             <ul className="nav flex-column ms-3 ps-2 border-start border-secondary gap-1 mt-1">
-              {lessons.map((lesson) => (
-                <li key={`duyuru-${lesson.id}`}>
+              {grades.map((grade) => (
+                <li key={`duyuru-${grade.id}`}>
                   <NavLink
-                    to={`/duyurular/${lesson.id}`}
+                    to={`/duyurular/${grade.slug}`}
                     className={({ isActive }) =>
                       `nav-link py-1 px-2 small rounded ${isActive ? 'bg-danger text-white fw-semibold' : 'text-light opacity-75'}`
                     }
                   >
                     <i className="bi bi-dot me-1"></i>
-                    {lesson.name}
+                    {grade.name}
                   </NavLink>
                 </li>
               ))}

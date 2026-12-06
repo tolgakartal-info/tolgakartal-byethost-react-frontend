@@ -22,7 +22,7 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="siniflar/:lessonSlug" element={<ClassDetailPage />} />
           <Route path="notlar/:lessonSlug" element={<NotesPage />} />
-          <Route path="duyurular/:lessonSlug" element={<AnnouncementsPage />} />
+          <Route path="duyurular/:gradeSlug" element={<AnnouncementsPage />} />
           <Route path="indirmeler" element={<DownloadsPage />} />
           <Route path="konu-detay/:lessonId" element={<LessonDetailPage />} />
         </Route>
