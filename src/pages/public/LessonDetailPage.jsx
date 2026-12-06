@@ -2,6 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import axiosClient from '../../api/axiosClient';
 
+const sanitizeHtmlContent = (html) => {
+  if (!html || typeof html !== 'string') return '';
+
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
+    .replace(/\son\w+\s*=\s*[^\s>]+/gi, '');
+};
+
 const LessonDetailPage = () => {
   const { lessonId } = useParams();
   const navigate = useNavigate();
@@ -46,6 +55,8 @@ const LessonDetailPage = () => {
       : statusName === 'Bu Haftanın Konusu' || statusName === 'İşleniyor'
       ? 'bg-primary'
       : 'bg-secondary';
+
+  const cleanContent = sanitizeHtmlContent(lesson?.content);
 
   if (loading) {
     return (
@@ -110,10 +121,12 @@ const LessonDetailPage = () => {
           </h5>
         </div>
         <div className="card-body">
-          {lesson?.content ? (
-            <div style={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
-              {lesson.content}
-            </div>
+          {cleanContent ? (
+            <div
+              className="lesson-html-content"
+              style={{ lineHeight: 1.7 }}
+              dangerouslySetInnerHTML={{ __html: cleanContent }}
+            />
           ) : (
             <p className="text-muted mb-0">
               Bu konu için detaylı içerik girilmemiş.
