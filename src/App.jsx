@@ -12,6 +12,8 @@ import AdminLayout from './layouts/admin/AdminLayout';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 import LoginPage from './pages/admin/LoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminGradesPage from './pages/admin/GradesPage';
+import AdminLessonPage from './pages/admin/LessonPage';
 
 function App() {
   return (
@@ -40,7 +42,8 @@ function App() {
           }
         >
           <Route index element={<AdminDashboardPage />} />
-          <Route path="dersler" element={<AdminDashboardPage />} />
+          <Route path="siniflar" element={<AdminGradesPage />} />
+          <Route path="dersler" element={<AdminLessonPage />} />
           <Route path="notlar" element={<AdminDashboardPage />} />
           <Route path="duyurular" element={<AdminDashboardPage />} />
           <Route path="indirmeler" element={<AdminDashboardPage />} />

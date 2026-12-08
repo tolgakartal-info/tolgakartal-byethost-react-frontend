@@ -54,6 +54,20 @@ const AdminLayout = () => {
 
           <li className="nav-item">
             <NavLink
+              to="/admin/siniflar"
+              className={({ isActive }) =>
+                `nav-link text-white d-flex align-items-center gap-2 ${
+                  isActive ? 'active bg-primary' : ''
+                }`
+              }
+            >
+              <i className="bi bi-building"></i>
+              <span>Sınıflar</span>
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink
               to="/admin/dersler"
               className={({ isActive }) =>
                 `nav-link text-white d-flex align-items-center gap-2 ${
@@ -62,10 +76,10 @@ const AdminLayout = () => {
               }
             >
               <i className="bi bi-mortarboard"></i>
-              <span>Sınıflar & Dersler</span>
+              <span>Dersler</span>
             </NavLink>
           </li>
-
+  
           <li className="nav-item">
             <NavLink
               to="/admin/notlar"

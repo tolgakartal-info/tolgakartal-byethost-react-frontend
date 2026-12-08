@@ -3,6 +3,7 @@ import axiosClient from '../../api/axiosClient';
 
 const AdminDashboardPage = () => {
   const [activeTab, setActiveTab] = useState('lessons');
+  const [grades,setGrades]  = useState([{}]);
   const [lessons, setLessons] = useState([
     { id: 1, title: '5. Sınıf - Bilişim Teknolojileri', slug: '5-sinif-bilisim' },
     { id: 2, title: '6. Sınıf - Bilişim Teknolojileri', slug: '6-sinif-bilisim' },
@@ -10,6 +11,7 @@ const AdminDashboardPage = () => {
   const [feedback, setFeedback] = useState({ type: '', message: '' });
 
   // Form state'leri
+  const [gradeForm,setGradeForm] = useState({})
   const [lessonForm, setLessonForm] = useState({ title: '', slug: '', description: '' });
   const [noteForm, setNoteForm] = useState({ lessonId: '1', title: '', summary: '', fileUrl: '' });
   const [announcementForm, setAnnouncementForm] = useState({
@@ -26,12 +28,23 @@ const AdminDashboardPage = () => {
     downloadUrl: '',
   });
 
+  useEffect(()=>{
+    const loadGrades = async () => {
+      const res = await axiosClient.get('/grade');
+      setGrades(res.data.data);
+    };
+    loadGrades();
+  },[]);
+
   useEffect(() => {
     const loadLessons = async () => {
       try {
-        const res = await axiosClient.get('/lessons');
-        if (Array.isArray(res.data) && res.data.length > 0) {
-          setLessons(res.data);
+        const res = await axiosClient.get('/lessons/5-siniflar');
+        const rawData = res.data.data || res.data;
+        const lessonsList = Array.isArray(rawData) ? rawData : (rawData ? [rawData] : []);
+
+        if (Array.isArray(lessonsList) && lessonsList.length > 0) {
+          setLessons(lessons.data.data);
         }
       } catch {
         // API henüz aktif değilse mevcut liste kullanılır
@@ -127,6 +140,14 @@ const AdminDashboardPage = () => {
       <ul className="nav nav-pills mb-4 gap-2">
         <li className="nav-item">
           <button
+            className={`nav-link ${activeTab === 'grades' ? 'active' : 'bg-white text-dark'}`}
+            onClick={() => setActiveTab('grades')}
+          >
+            <i className="bi bi-mortarboard me-1"></i>Sınıf Ekle
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
             className={`nav-link ${activeTab === 'lessons' ? 'active' : 'bg-white text-dark'}`}
             onClick={() => setActiveTab('lessons')}
           >
@@ -162,6 +183,29 @@ const AdminDashboardPage = () => {
       {/* Sekme İçerikleri */}
       <div className="card border-0 shadow-sm">
         <div className="card-body p-4">
+          {activeTab === 'grades' && (
+            <> 
+              <form>
+
+              </form> 
+              <table className='table table-hover align-middle mb-0'>
+                <thead className='table-light'>
+                  <tr>
+                    <th>Adı</th>
+                    <th>Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {grades.map((g)=>(
+                      <tr>
+                        <td>{g.name}</td>
+                        <td>{g.slug}</td>
+                      </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
           {activeTab === 'lessons' && (
             <form onSubmit={handleCreateLesson} className="row g-3">
               <div className="col-md-6">

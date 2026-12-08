@@ -11,7 +11,7 @@ const DownloadsPage = () => {
       setLoading(true);
       try {
         const response = await axiosClient.get('/downloads');
-        setFiles(response.data);
+        setFiles(response.data.data);
       } catch (error) {
         setFiles([
           {
@@ -47,13 +47,32 @@ const DownloadsPage = () => {
     fetchDownloads();
   }, []);
 
-  const categories = ['Tümü', ...new Set(files.map((f) => f.category))];
+  const categories = ['Tümü', ...new Set(files.map((f) => f.file_category.name))];
 
   const filteredFiles =
     selectedCategory === 'Tümü'
       ? files
-      : files.filter((file) => file.category === selectedCategory);
+      : files.filter((file) => file.file_category.name === selectedCategory);
+  const formatDate = (dateString) => {
+  if (!dateString) return '-';
+  
+  const date = new Date(dateString);
+  
+    const time = date.toLocaleTimeString('tr-TR', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    
+    const day = date.toLocaleDateString('tr-TR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
 
+    return `${time} ${day}`;
+  };
+  
   return (
     <div className="container-fluid">
       {/* Üst Başlık ve Kategori Filtre Butonları */}
@@ -88,6 +107,8 @@ const DownloadsPage = () => {
                 <th>Dosya Adı</th>
                 <th>Kategori</th>
                 <th>Tür / Boyut</th>
+                <th>Yüklenme</th>
+                <th>Güncellenme</th>
                 <th className="text-end">İşlem</th>
               </tr>
             </thead>
@@ -106,14 +127,20 @@ const DownloadsPage = () => {
                       {file.title}
                     </td>
                     <td>
-                      <span className="badge bg-light text-dark border">{file.category}</span>
+                      <span className="badge bg-light text-dark border">{file.file_category.name}</span>
                     </td>
                     <td className="text-muted small">
-                      {file.fileType} • {file.fileSize}
+                      {file.file_type.extension} • {file.size}
+                    </td>
+                    <td className="text-muted small">
+                      {formatDate(file.created_at)}
+                    </td>
+                    <td className="text-muted small">
+                      {formatDate(file.updated_at)}
                     </td>
                     <td className="text-end">
                       <a
-                        href={file.downloadUrl}
+                        href={file.url}
                         target="_blank"
                         rel="noreferrer"
                         className="btn btn-sm btn-success"
